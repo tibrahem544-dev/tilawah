@@ -95,3 +95,12 @@ const _arabicDigits = '٠١٢٣٤٥٦٧٨٩';
 
 String arabicNumber(int n) =>
     n.toString().split('').map((d) => _arabicDigits[int.parse(d)]).join();
+
+/// Arabic plural rules for counting ayahs: 1, 2, 3–10 and 11+ each read
+/// differently, so the count is never printed with the wrong noun form.
+String ayahCountLabel(int n) {
+  if (n == 1) return 'آية واحدة';
+  if (n == 2) return 'آيتان';
+  if (n >= 3 && n <= 10) return '${arabicNumber(n)} آيات';
+  return '${arabicNumber(n)} آية';
+}

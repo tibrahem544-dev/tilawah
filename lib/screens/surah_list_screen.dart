@@ -157,7 +157,7 @@ class _SurahTile extends StatelessWidget {
                         style: theme.textTheme.titleLarge
                             ?.copyWith(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 2),
-                    Text('$type · ${arabicNumber(surah.ayahCount)} آيات',
+                    Text('$type · ${ayahCountLabel(surah.ayahCount)}',
                         style: theme.textTheme.bodySmall
                             ?.copyWith(color: scheme.onSurfaceVariant)),
                   ],

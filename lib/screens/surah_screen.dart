@@ -216,7 +216,7 @@ class _SurahScreenState extends State<SurahScreen> {
         title: Column(
           children: [
             Text(surah.name),
-            Text('$type · ${arabicNumber(surah.ayahCount)} آيات',
+            Text('$type · ${ayahCountLabel(surah.ayahCount)}',
                 style: theme.textTheme.bodySmall
                     ?.copyWith(color: scheme.onSurfaceVariant)),
           ],
