@@ -1,0 +1,59 @@
+name: build-apk
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: stable
+          cache: true
+
+      - name: Install packages
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test (Quran text integrity + UI smoke test)
+        run: flutter test
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tilawah-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+
+      - name: Publish APK as a GitHub release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: تلاوة v1.0.${{ github.run_number }}
+          body: |
+            تلاوة — القرآن الكريم، النسخة الأولى.
+
+            نص القرآن: مشروع تنزيل (Tanzil)، رواية حفص، النص العثماني، الإصدار 1.1 (فبراير 2021) — https://tanzil.net/download/
+            التلاوة: أرشيف EveryAyah (https://everyayah.com) — محمود خليل الحصري، الحصري المُعلِّم، محمد صديق المنشاوي.
+            الخط: Amiri Quran (SIL Open Font License 1.1).
+          files: build/app/outputs/flutter-apk/app-release.apk
