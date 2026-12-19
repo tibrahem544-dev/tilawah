@@ -97,7 +97,7 @@ jobs:
             # APK it just built and open it, to screenshot the real app on device.
             adb install -r build/app/outputs/flutter-apk/app-debug.apk
             adb shell monkey -p com.tibrahem544.tilawah -c android.intent.category.LAUNCHER 1
-            sleep 15
+            sleep 45
             adb exec-out screencap -p > /tmp/device-screenshot.png
 
       - name: Upload device screenshot
