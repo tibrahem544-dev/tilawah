@@ -41,7 +41,7 @@ class SurahListScreen extends StatelessWidget {
       body: SafeArea(
         child: ListView.separated(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-          itemCount: quran.surahs.length + 1,
+          itemCount: quran.surahs.length + 2,
           separatorBuilder: (_, _) => const SizedBox(height: 8),
           itemBuilder: (context, index) {
             if (index == 0) {
@@ -64,6 +64,9 @@ class SurahListScreen extends StatelessWidget {
                 ],
               );
             }
+            if (index == quran.surahs.length + 1) {
+              return _sourcesFooter(context, theme);
+            }
             final surah = quran.surahs[index - 1];
             return _SurahTile(
               surah: surah,
@@ -71,6 +74,61 @@ class SurahListScreen extends StatelessWidget {
             );
           },
         ),
+      ),
+    );
+  }
+
+  Widget _sourcesFooter(BuildContext context, ThemeData theme) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        children: [
+          Text(
+            'نص القرآن من مشروع تنزيل · التلاوة من EveryAyah',
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+          TextButton(
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: const Text('المصادر والتراخيص'),
+                content: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('نص القرآن: ${quran.sourceText}', style: theme.textTheme.bodyMedium),
+                      const SizedBox(height: 6),
+                      SelectableText(quran.sourceUrl, style: theme.textTheme.bodySmall),
+                      const SizedBox(height: 6),
+                      Text(quran.license, style: theme.textTheme.bodySmall),
+                      const SizedBox(height: 16),
+                      Text('التلاوة: أرشيف EveryAyah — everyayah.com', style: theme.textTheme.bodyMedium),
+                      const SizedBox(height: 6),
+                      Text(
+                        'تسجيلات الحصري والمنشاوي آية آية من EveryAyah (VerseByVerseQuran)، '
+                        'متاحة للاستخدام غير التجاري مع ذكر المصدر. '
+                        'التطبيق مجاني بلا إعلانات ولا اشتراكات.',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: 16),
+                      Text('الخط: Amiri Quran — SIL Open Font License 1.1',
+                          style: theme.textTheme.bodySmall),
+                    ],
+                  ),
+                ),
+                actions: [
+                  TextButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: const Text('تم'),
+                  ),
+                ],
+              ),
+            ),
+            child: const Text('المصادر والتراخيص'),
+          ),
+        ],
       ),
     );
   }
